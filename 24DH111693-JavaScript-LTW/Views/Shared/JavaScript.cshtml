@@ -1,0 +1,283 @@
+﻿<!DOCTYPE html>
+
+<html>
+<head>
+    <meta name="viewport" content="width=device-width" />
+    <title>@ViewBag.Title</title>
+    <style>
+        #container {
+            border: double;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+
+        }
+        #pp {
+            border: double;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        #pp div1{
+            display: flex;
+            border: 2px solid #4800ff;
+            transition: background-color 0,5s;
+            justify-content: center;
+            align-items: center;
+        }
+    </style>
+    <style>
+        html {
+            transition: background-color 0.5s;
+        }
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+            transition:background-color 0,5s;
+        }
+        .button-group button {
+            padding: 10px 20px;
+            margin-right: 15px;
+            font-weight: bold;
+            cursor: pointer;
+            border: 1px solid #ccc;
+        }
+        .input-group {
+            margin-bottom: 15px;
+            display:inline-block;
+        }
+
+
+        input[type="text"] {
+            padding: 5px;
+            width: 200px;
+        }
+
+        button {
+            padding: 10px 20px;
+            cursor: pointer;
+            font-weight: bold;
+            transition:0,3s;
+        }
+    </style>
+
+</head>
+<body>
+    <h2>Lab3a</h2>
+    <h3>BT1</h3>
+    <p>
+        <input type="text" id="n" />Day so tu 1 den n:
+    </p>
+    <p id="Ketqua">Ket qua o day:</p>
+    <input type="button" onclick="indayso()" value="In day so" />
+    <Script type="text/javascript">
+        function indayso() {
+            var n = parseInt(document.getElementById('n').value);
+            var ketquadiv = document.getElementById('Ketqua');
+
+            if (isNaN(n) || n < 1) {
+                ketquadiv.innerText = 'Vui long nhap so n: ';
+                return;
+            }
+            var dayso = "";
+            for (var i = 1; i <= n; i++) {
+                dayso += i;
+                if (i < n) {
+
+                    dayso += ", ";
+                }
+
+            }
+            ketquadiv.innerText = "Day so tu 1 den " + n + " la:" + dayso;
+        }
+    </Script>
+    <h3>BT2</h3>
+    <div id="div1">
+        <div>Nguyễn Bảo Trúc</div>
+        <br />
+        <div>Nguyễn Bảo Trúc</div>
+        <br />
+        <div>Nguyễn Bảo Trúc</div>
+        <br />
+        <div>Nguyễn Bảo Trúc</div>
+        <br />
+        <div>Nguyễn Bảo Trúc</div>
+        <br />
+        <div>Nguyễn Bảo Trúc</div>
+        <br />
+        <div>Nguyễn Bảo Trúc</div>
+        <br />
+        <div>Nguyễn Bảo Trúc</div>
+        <br />
+        <div>Nguyễn Bảo Trúc</div>
+        <br />
+        <div>Nguyễn Bảo Trúc</div>
+    </div>
+    <p>Nut doi mau the div </p>
+    <button onclick="doimau()">Doi mau the div</button>
+    <hr />
+    <script>
+        function doimau() {
+            const divs = document.querySelectorAll('#pp');
+            for (let i = 0; i < divs.length; i++) {
+                const ViTriThucTe = i + 1;
+                if (ViTriThucTe % 2 == 0) {
+                    divs[i].style.backgroundColor = 'red';
+                    divs[i].style.color = 'blue';
+                }
+                else {
+                    divs[i].style.backgroundColor = 'green';
+                    divs[i].style.color = 'blue';
+                }
+            }
+        }
+    </script>
+
+    <h3>BT3</h3>
+    <div class="input-group">
+        <label for="MauNen">Màu Nền (Background):</label>
+        <input type="text" id="MauNen" value="lightblue">
+    </div>
+
+    <div class="input-group">
+        <label for="MauChu">Màu Chữ (Text Color):</label>
+        <input type="text" id="MauChu" value="darkblue">
+    </div>
+
+    <div class="input-group">
+        <label for="TieuDe">Tiêu Đề Tài Liệu:</label>
+        <input type="text" id="TieuDe" value="Trang Mới Của Tôi">
+    </div>
+
+    <div class="input-group">
+        <label for="TrangThai">Nội dung Thanh Trạng Thái:</label>
+        <input type="text" id="TrangThai" value="Đang tải...">
+    </div>
+
+    <button name="ThayDoi" value="Thay đổi" onclick="thayDoiThuocTinh()">Thay đổi</button>
+
+    <hr>
+
+    <p>Nội dung mẫu để kiểm tra màu chữ.</p>
+
+    <script>
+        function thayDoiThuocTinh() {
+            const mauNen = document.getElementById('MauNen').value;
+            const mauChu = document.getElementById('MauChu').value;
+            const tieuDe = document.getElementById('TieuDe').value;
+            const trangThai = document.getElementById('TrangThai').value;
+            document.body.style.backgroundColor = mauNen;
+            document.body.style.color = mauChu;
+            document.title = tieuDe;
+            window.status = trangThai;
+            console.log("Tiêu đề đã đổi thành: " + document.title);
+            console.log("Màu nền, màu chữ đã được thay đổi.");
+            console.warn("Lưu ý: Việc thay đổi 'Thanh Trạng Thái' (window.status) đã bị trình duyệt chặn.");
+        }
+    </script>
+    <h3>BT4</h3>
+    <div class="button-group">
+        <button value="green" onclick="doimau()">xanh</button>
+        <button value="red" onclick="doimaunen()">đỏ</button>
+    </div>
+    <p>.............</p>
+    <script>
+        function doimau() {
+            document.documentElement.style.backgroundColor = 'green';
+        }
+        function doimaunen() {
+            document.body.style.backgroundColor = 'red';
+        }
+    </script>
+    <h3>BT5</h3>
+    <h3>Giải phương trình: ax<sup>2</sup> + bx + c = 0</h3>
+    <p>
+        <input type="text" id="a" size="10"> x<sup>2</sup> + <input type="text" id="b" size="10"> x + <input type="text" id="c" size="10" /> = 0
+    </p>
+    <p id="ketQua"></p>
+    <input type="button" onclick="GiaiPhuongTrinh()" value="Giải phương trình">
+    <script type="text/javascript">
+        function GiaiPhuongTrinh() {
+            const a = parseFloat(document.getElementById('a').value);
+            const b = parseFloat(document.getElementById('b').value);
+            const c = parseFloat(document.getElementById('c').value);
+            if (isNaN(a) || isNaN(b) || isNaN(c)) {
+                document.getElementById('ketQua').innerText = "Vui long nhap lai so";
+                return;
+            }
+            if (a == 0) {
+                //bx +c =0;
+
+
+                if (b == 0) {
+                    if (c == 0) {
+                        document.getElementById('ketQua').innerText = "Phuong trinh vo so nghiem";
+                    }
+                    else {
+                        document.getElementById('ketQua').innerText = "Phuong trinh vo nghiem";
+
+                    }
+                }
+                else {
+                    const x = -c / b;
+                    document.getElementById('ketQua').innerText = "Phuong trinh co 1 nghiem duy nhat la x = " + x;
+
+                }
+            }
+            else {
+                const delta = b * b - 4 * a * c;
+                if (delta < 0) {
+
+                    document.getElementById('ketQua').innerText = "Phương trình vô nghiệm thực (có 2 nghiệm phức).";
+                }
+                else if (delta == 0) {
+                    const x1 = -b / (2 * a);
+                    const x2 = -b / (2 * a);
+                    document.getElementById('ketQua').innerText = "Phương trình có nghiem kep: " + "x1= " + x1 + " x2= " + x2;
+                }
+                else {
+                    const x1 = (-b + Math.sqrt(delta)) / (2 * a);
+                    const x2 = (-b - Math.sqrt(delta)) / (2 * a);
+                    document.getElementById('ketQua').innerText = "Phương trình có hai nghiệm phân biệt: " + "x1 = " + x1 + " x2 = " + x2;
+                }
+            }
+        }
+    </script>
+    <h3>BT6</h3>
+    <img id="slide" src="https://lp-cms-production.imgix.net/2024-07/USScenicDrivesMonumentGI.jpg?auto=format,compress&q=72&fit=crop" alt="Slide" />
+    <div class="button">
+        <button onclick="preslide()">&#10094;</button>
+        <button onclick="nextslide()">&#10095;</button>
+    </div>
+    <script>
+        const imagines = [
+            "https://lh4.googleusercontent.com/OK8ueIMOEe9E7rdIzmd5vzYqje0Bt04jRVwt-quEKD6e-ihHk3g6KKubCvO02yQxTVO26d5H3ZgqUKrm9qTQd3vnrID4_FE7lvAoc0VFMcnwT8ARVHe90ARGqAAui8oKbDTO_r9GhImpWO5idhn4pb8Fdw5qAp-m",
+            "https://www.komodoluxury.com/wp-content/uploads/2023/04/Famous-natural-landmarks-in-Indonesia-6.webp",
+            "https://lp-cms-production.imgix.net/2024-07/USScenicDrivesMonumentGI.jpg?auto=format,compress&q=72&fit=crop",
+            "https://www.asiaodysseytravel.com/images/china-tours/group-tours/yangshuo-cuiping-hill-sunset-700-4.jpg",
+            "https://www.planettraveladvisor.com/wp-content/uploads/2022/04/Zion-National-Park-U.S-Natural-Attractions-in-USA-Planet-Travel-Advisor.jpg"
+        ];
+        let index = 0;
+        function showslide(i) {
+            const slide = document.getElementById("slide");
+            slide.src = imagines[i];
+        }
+        function preslide() {
+            index--;
+            if (index < 0) index = imagines.length - 1;
+            showslide(index);
+        }
+        function nextslide() {
+            index++;
+            if (index >= imagines.length) index = 0;
+            showslide(index);
+
+        }
+        setInterval(nextSlide, 3000);
+    </script>
+   
+    <div>
+        @RenderBody()
+    </div>
+</body>
+</html>

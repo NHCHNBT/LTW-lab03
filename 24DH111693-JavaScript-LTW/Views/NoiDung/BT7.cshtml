@@ -1,0 +1,153 @@
+﻿<!DOCTYPE html>
+
+<html>
+<head>
+    <meta name="viewport" content="width=device-width" />
+    <title>@ViewBag.Title</title>
+    <style>
+        body {
+            background-color: #eee;
+            text-align: center;
+            font-family: Arial, sans-serif;
+        }
+
+        h2 {
+            color: #333;
+        }
+
+        .container {
+            position: relative;
+            width: 400px;
+            height: 400px;
+            margin: 20px auto;
+            border: 3px solid #666;
+            background-image: url("https://i.imgur.com/yk8Fv9H.jpg"); 
+            background-size: cover;
+            background-position: center;
+        }
+
+        .square {
+            position: absolute;
+            width: 50%;
+            height: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 40px;
+            cursor: pointer;
+            transition: opacity 0.3s;
+        }
+
+            .square:hover {
+                opacity: 0.8;
+            }
+
+        .hidden {
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        #s1 {
+            background-color: gold;
+            top: 0;
+            left: 0;
+        }
+
+        #s2 {
+            background-color: green;
+            top: 0;
+            right: 0;
+        }
+
+        #s3 {
+            background-color: red;
+            bottom: 0;
+            left: 0;
+        }
+
+        #s4 {
+            background-color: dodgerblue;
+            bottom: 0;
+            right: 0;
+        }
+    </style>
+</head>
+<body>
+    <h2>Game Lật Hình Đơn Giản</h2>
+
+    <div class="container">
+        <div class="square" id="s1" onclick="flip('s1')">1</div>
+        <div class="square" id="s2" onclick="flip('s2')">2</div>
+        <div class="square" id="s3" onclick="flip('s3')">3</div>
+        <div class="square" id="s4" onclick="flip('s4')">4</div>
+    </div>
+
+    <script>
+        function flip(id) {
+            document.getElementById(id).classList.add("hidden");
+        }
+    </script>
+    <h2>Lab3b</h2>
+    <div class="wrapper">
+        <h1>Stopwatch</h1>
+        <p><span id="seconds">00</span>:<span id="tens">00</span></p>
+        <button id="button-start">Start</button>
+        <button id="button-stop">Stop</button>
+        <button id="button-reset">Reset</button>
+    </div>
+    <script language="Javascript">
+        window.onload = function () {
+            var seconds = 00;
+            var tens = 00;
+            var appendTens = document.getElementById("tens")
+            var appendSeconds = document.getElementById("seconds")
+            var buttonStart = document.getElementById('button-start');
+            var buttonStop = document.getElementById('button-stop');
+            var buttonReset = document.getElementById('button-reset');
+            var Interval;
+            buttonStart.onclick = function () {
+
+                clearInterval(Interval);
+                Interval = setInterval(startTimer, 10);
+            }
+
+            buttonStop.onclick = function () {
+                clearInterval(Interval);
+            }
+
+            buttonReset.onclick = function () {
+                clearInterval(Interval);
+                tens = "00";
+                seconds = "00";
+                appendTens.innerHTML = tens;
+                appendSeconds.innerHTML = seconds;
+            }
+
+            function startTimer() {
+                tens++;
+
+                if (tens < 9) {
+                    appendTens.innerHTML = "0" + tens;
+                }
+                if (tens > 9) {
+                    appendTens.innerHTML = tens;
+                }
+                if (tens > 99) {
+                    console.log("seconds");
+                    seconds++;
+                    appendSeconds.innerHTML = "0" + seconds;
+                    tens = 0;
+                    appendTens.innerHTML = "0" + 0;
+                }
+                if (seconds > 9) {
+                    appendSeconds.innerHTML = seconds;
+                }
+            }
+        }
+    </script>
+    <div>
+        @RenderBody()
+    </div>
+</body>
+</html>
